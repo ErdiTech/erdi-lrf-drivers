@@ -155,7 +155,7 @@ Uno. Examples: [`BasicMeasure`](arduino/ErdiLRF/examples/BasicMeasure),
 
 A step-by-step wiring and first-reading walkthrough for the Arduino side is
 here: [Reading an ERDI laser distance module over UART with
-Arduino](https://erdilrf.com/knowledge/read-laser-distance-module-arduino-uart/).
+Arduino](https://erdilrf.com/knowledge/read-laser-distance-module-arduino-uart/?utm_source=github&utm_medium=readme&utm_campaign=erdi-lrf-drivers&utm_content=arduino).
 
 > SoftwareSerial cannot reach the 460800 bps that family-B modules use by
 > default. Use a hardware UART, or set the module to a lower documented rate
@@ -221,21 +221,35 @@ Wiring, protocol and integration questions: ask on the [ERDI engineering Q&A for
 
 | | |
 |---|---|
-| Model catalogue | <https://erdilrf.com/models/> |
-| Long range, 3 km | [LRF3000A1](https://erdilrf.com/models/lrf3000a1/) |
-| 1–2 km OEM modules | [LR1000E2](https://erdilrf.com/models/lr1000e2/) · [LR1200E2](https://erdilrf.com/models/lr1200e2/) · [LR1500E2](https://erdilrf.com/models/lr1500e2/) · [LR2000E2](https://erdilrf.com/models/lr2000e2/) |
-| 1.2 km SPD series | [SPD1200N0](https://erdilrf.com/models/spd1200n0/) · [SPD1200D03](https://erdilrf.com/models/spd1200d03/) |
-| Short-range DToF, cm | [LRF50H](https://erdilrf.com/models/lrf50h/) · [LRF100H](https://erdilrf.com/models/lrf100h/) · [LRF200H](https://erdilrf.com/models/lrf200h/) · [LRF300H](https://erdilrf.com/models/lrf300h/) · [LRF600H](https://erdilrf.com/models/lrf600h/) · [LRF1500H](https://erdilrf.com/models/lrf1500h/) |
-| Short-range DToF, mm | [LRF22VB](https://erdilrf.com/models/lrf22vb/) · [LRF50VB](https://erdilrf.com/models/lrf50vb/) |
+| Model catalogue | <https://erdilrf.com/models/?utm_source=github&utm_medium=readme&utm_campaign=erdi-lrf-drivers&utm_content=get-the-hardware> |
+| Long range, 3 km | [LRF3000A1](https://erdilrf.com/models/lrf3000a1/?utm_source=github&utm_medium=readme&utm_campaign=erdi-lrf-drivers&utm_content=get-the-hardware) |
+| 1–2 km OEM modules | [LR1000E2](https://erdilrf.com/models/lr1000e2/?utm_source=github&utm_medium=readme&utm_campaign=erdi-lrf-drivers&utm_content=get-the-hardware) · [LR1200E2](https://erdilrf.com/models/lr1200e2/?utm_source=github&utm_medium=readme&utm_campaign=erdi-lrf-drivers&utm_content=get-the-hardware) · [LR1500E2](https://erdilrf.com/models/lr1500e2/?utm_source=github&utm_medium=readme&utm_campaign=erdi-lrf-drivers&utm_content=get-the-hardware) · [LR2000E2](https://erdilrf.com/models/lr2000e2/?utm_source=github&utm_medium=readme&utm_campaign=erdi-lrf-drivers&utm_content=get-the-hardware) |
+| 1.2 km SPD series | [SPD1200N0](https://erdilrf.com/models/spd1200n0/?utm_source=github&utm_medium=readme&utm_campaign=erdi-lrf-drivers&utm_content=get-the-hardware) · [SPD1200D03](https://erdilrf.com/models/spd1200d03/?utm_source=github&utm_medium=readme&utm_campaign=erdi-lrf-drivers&utm_content=get-the-hardware) |
+| Short-range DToF, cm | [LRF50H](https://erdilrf.com/models/lrf50h/?utm_source=github&utm_medium=readme&utm_campaign=erdi-lrf-drivers&utm_content=get-the-hardware) · [LRF100H](https://erdilrf.com/models/lrf100h/?utm_source=github&utm_medium=readme&utm_campaign=erdi-lrf-drivers&utm_content=get-the-hardware) · [LRF200H](https://erdilrf.com/models/lrf200h/?utm_source=github&utm_medium=readme&utm_campaign=erdi-lrf-drivers&utm_content=get-the-hardware) · [LRF300H](https://erdilrf.com/models/lrf300h/?utm_source=github&utm_medium=readme&utm_campaign=erdi-lrf-drivers&utm_content=get-the-hardware) · [LRF600H](https://erdilrf.com/models/lrf600h/?utm_source=github&utm_medium=readme&utm_campaign=erdi-lrf-drivers&utm_content=get-the-hardware) · [LRF1500H](https://erdilrf.com/models/lrf1500h/?utm_source=github&utm_medium=readme&utm_campaign=erdi-lrf-drivers&utm_content=get-the-hardware) |
+| Short-range DToF, mm | [LRF22VB](https://erdilrf.com/models/lrf22vb/?utm_source=github&utm_medium=readme&utm_campaign=erdi-lrf-drivers&utm_content=get-the-hardware) · [LRF50VB](https://erdilrf.com/models/lrf50vb/?utm_source=github&utm_medium=readme&utm_campaign=erdi-lrf-drivers&utm_content=get-the-hardware) |
 
 For each of those models, the **specification page with the manufacturer's verbatim test condition** sits on
 a separate site, which is the one this driver's constants were checked against:
-<https://specs.erdilrf.com/models/>.
+<https://specs.erdilrf.com/models/?utm_source=github&utm_medium=readme&utm_campaign=erdi-lrf-drivers&utm_content=get-the-hardware>.
 Every range number there carries the target, visibility and reflectance it was measured under, so a value can be
 compared against your own scene instead of trusted.
 
+### Ask for a quote, datasheet or evaluation unit
+
+Engineers get a faster, more useful answer when the first message already carries these five facts
+(paste them into the [contact form](https://erdilrf.com/contact/?utm_source=github&utm_medium=readme&utm_campaign=erdi-lrf-drivers&utm_content=evaluation-request)
+or an email):
+
+1. Module model, or the range you need and the target (size, reflectance, indoor/outdoor).
+2. Host and interface: MCU or computer, UART voltage level, baud rate you can run.
+3. Update rate and accuracy you need, and the supply voltage available.
+4. Quantity for the prototype and for the first production run.
+5. Anything unusual: gimbal or payload mass limit, operating temperature, custom protocol or connector.
+
+Not sure which model fits? `python tools/erdi_select.py --url https://specs.erdilrf.com/data/erdi-lrf-specs.json --need-range 800 --target 0.5` (in this repo) filters the catalogue by wavelength, range, target size and mass before you write to anyone.
+
 Questions, samples, datasheets and custom protocol work:
-<https://erdilrf.com/contact/>
+<https://erdilrf.com/contact/?utm_source=github&utm_medium=readme&utm_campaign=erdi-lrf-drivers&utm_content=get-the-hardware>
 
 ## Further reading
 
@@ -245,35 +259,35 @@ Background write-ups on the manufacturer's site. They cover the same wire facts
 this repository implements, from the integration side rather than the code side:
 
 * [Serial protocol, frames and
-  checksums](https://erdilrf.com/knowledge/laser-rangefinder-serial-protocol-frame-checksum-basics/)
+  checksums](https://erdilrf.com/knowledge/laser-rangefinder-serial-protocol-frame-checksum-basics/?utm_source=github&utm_medium=readme&utm_campaign=erdi-lrf-drivers&utm_content=further-reading)
   — why the transmit and reply checksum scopes differ, which is the most common
   reason a first integration returns nothing.
 * [UART/TTL integration
-  guide](https://erdilrf.com/knowledge/uart-ttl-integration-guide-lrf-modules/)
+  guide](https://erdilrf.com/knowledge/uart-ttl-integration-guide-lrf-modules/?utm_source=github&utm_medium=readme&utm_campaign=erdi-lrf-drivers&utm_content=further-reading)
   — levels, wiring and baud selection before any code runs.
 * [Which modules support
-  I²C](https://erdilrf.com/knowledge/laser-rangefinder-module-i2c-support/) —
+  I²C](https://erdilrf.com/knowledge/laser-rangefinder-module-i2c-support/?utm_source=github&utm_medium=readme&utm_campaign=erdi-lrf-drivers&utm_content=further-reading) —
   the register map and the models that genuinely publish an address.
 * [Reading a module with
-  Arduino](https://erdilrf.com/knowledge/read-laser-distance-module-arduino-uart/)
+  Arduino](https://erdilrf.com/knowledge/read-laser-distance-module-arduino-uart/?utm_source=github&utm_medium=readme&utm_campaign=erdi-lrf-drivers&utm_content=further-reading)
   — the walkthrough for the Arduino library above.
 * [How to read the datasheet
-  fields](https://erdilrf.com/knowledge/laser-rangefinder-module-datasheet-fields/)
+  fields](https://erdilrf.com/knowledge/laser-rangefinder-module-datasheet-fields/?utm_source=github&utm_medium=readme&utm_campaign=erdi-lrf-drivers&utm_content=further-reading)
   — minimum range, segmented accuracy and update rate, which decide which model
   you should have bought before the driver matters.
 * [Update rate on moving
-  platforms](https://erdilrf.com/knowledge/rangefinder-update-rate-moving-platforms/)
+  platforms](https://erdilrf.com/knowledge/rangefinder-update-rate-moving-platforms/?utm_source=github&utm_medium=readme&utm_campaign=erdi-lrf-drivers&utm_content=further-reading)
   — what the `rate` parameter of the ROS 2 node is actually bounded by.
 
-* [Raspberry Pi UART integration](https://erdilrf.com/knowledge/raspberry-pi-laser-rangefinder-uart/)
+* [Raspberry Pi UART integration](https://erdilrf.com/knowledge/raspberry-pi-laser-rangefinder-uart/?utm_source=github&utm_medium=readme&utm_campaign=erdi-lrf-drivers&utm_content=further-reading)
   — the same frame parser on a Linux host, with the port, permission and ROS 2
   checks that differ from Arduino.
-* [PX4 rangefinder integration](https://erdilrf.com/knowledge/px4-laser-rangefinder-integration/)
+* [PX4 rangefinder integration](https://erdilrf.com/knowledge/px4-laser-rangefinder-integration/?utm_source=github&utm_medium=readme&utm_campaign=erdi-lrf-drivers&utm_content=further-reading)
   — the three routes into PX4 and the parameters each one needs.
-* [dToF vs triangulation](https://erdilrf.com/knowledge/dtof-vs-triangulation-distance-sensor/)
+* [dToF vs triangulation](https://erdilrf.com/knowledge/dtof-vs-triangulation-distance-sensor/?utm_source=github&utm_medium=readme&utm_campaign=erdi-lrf-drivers&utm_content=further-reading)
   — why a single-point DToF module is not a scanning LiDAR, and where the
   comparison breaks down.
-* [Beam divergence and spot size](https://erdilrf.com/knowledge/rangefinder-beam-divergence-spot-size/)
+* [Beam divergence and spot size](https://erdilrf.com/knowledge/rangefinder-beam-divergence-spot-size/?utm_source=github&utm_medium=readme&utm_campaign=erdi-lrf-drivers&utm_content=further-reading)
   — the footprint at range, and why a small target at 3 km is a geometry problem
   before it is a driver problem.
 
@@ -370,7 +384,7 @@ documentation for its safety classification and use conditions.
 |---|---|
 | Email | [tommy@erdimail.com](mailto:tommy@erdimail.com?subject=905%20nm%20rangefinder%20module%20enquiry) |
 | WhatsApp | [+86 133 0819 5790](https://wa.me/8613308195790) |
-| Web | <https://erdilrf.com/?utm_source=github&utm_medium=readme&utm_campaign=erdi-lrf-drivers> · [Contact form](https://erdilrf.com/contact/) |
+| Web | <https://erdilrf.com/?utm_source=github&utm_medium=readme&utm_campaign=erdi-lrf-drivers> · [Contact form](https://erdilrf.com/contact/?utm_source=github&utm_medium=readme&utm_campaign=erdi-lrf-drivers&utm_content=contact-erdi) |
 | Address | Room 2812, 28/F, Building 3, No. 88 Jiaozi Avenue, Chengdu Hi-Tech Zone, Sichuan, China |
 
 For samples, datasheets, mechanical drawings or protocol questions, use the
@@ -426,15 +440,15 @@ specifications rather than measurements:
 `tools/erdi_select.py` prints all three from the open dataset:
 
 ```bash
-python tools/erdi_select.py --url https://specs.erdilrf.com/data/erdi-lrf-specs.json \
+python tools/erdi_select.py --url https://specs.erdilrf.com/data/erdi-lrf-specs.json?utm_source=github&utm_medium=readme&utm_campaign=erdi-lrf-drivers&utm_content=choosing-a-module-by-constrain \
     --band 1535 --max-mass 200
 
 # and check a specific target at a specific distance
 python tools/erdi_select.py --url ... --need-range 2000 --target 0.5
 ```
 
-The same tables are published as pages: [footprint and mass](https://specs.erdilrf.com/data/footprint) ·
-[power with conditions](https://specs.erdilrf.com/data/power) ·
-[range conditions, verbatim](https://specs.erdilrf.com/data/range-conditions).
+The same tables are published as pages: [footprint and mass](https://specs.erdilrf.com/data/footprint?utm_source=github&utm_medium=readme&utm_campaign=erdi-lrf-drivers&utm_content=and-check-a-specific-target-at) ·
+[power with conditions](https://specs.erdilrf.com/data/power?utm_source=github&utm_medium=readme&utm_campaign=erdi-lrf-drivers&utm_content=and-check-a-specific-target-at) ·
+[range conditions, verbatim](https://specs.erdilrf.com/data/range-conditions?utm_source=github&utm_medium=readme&utm_campaign=erdi-lrf-drivers&utm_content=and-check-a-specific-target-at).
 
 Full check with a worked example (0.5 m target at 2 km, two modules priced against it): [docs/verifying-a-range-claim.md](docs/verifying-a-range-claim.md)

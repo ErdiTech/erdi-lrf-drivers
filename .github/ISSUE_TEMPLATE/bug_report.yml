@@ -1,0 +1,22 @@
+name: Driver bug
+description: A frame is decoded wrongly, a checksum fails, or a model behaves differently from its manual
+labels: [bug]
+body:
+  - type: input
+    id: model
+    attributes: {label: Module model (exact), placeholder: "LRF50H, LR1200E2 ..."}
+    validations: {required: true}
+  - type: textarea
+    id: frames
+    attributes:
+      label: Raw bytes
+      description: Hex of the frames the module sent (and what you sent). A 10-second capture is ideal.
+      render: text
+    validations: {required: true}
+  - type: textarea
+    id: expected
+    attributes: {label: Expected vs observed distance, description: "Include the tape-measured distance and the unit you expected."}
+    validations: {required: true}
+  - type: input
+    id: env
+    attributes: {label: "Host, UART adapter, baud, driver version", placeholder: "Pi 5, CP2102, 460800, erdi-lrf 0.1.8"}

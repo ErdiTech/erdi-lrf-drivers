@@ -1,0 +1,16 @@
+name: Integration help
+description: Wiring, baud, level shifting, flight-controller or ROS 2 setup questions
+labels: [question]
+body:
+  - type: input
+    id: model
+    attributes: {label: Module model}
+    validations: {required: true}
+  - type: input
+    id: host
+    attributes: {label: "Host board and UART (e.g. ESP32 Serial2, Pixhawk TELEM2)"}
+    validations: {required: true}
+  - type: textarea
+    id: tried
+    attributes: {label: What you wired and what you saw, description: "Photo or pin list of TX/RX/GND/VCC and the logic level of the module TX line."}
+    validations: {required: true}

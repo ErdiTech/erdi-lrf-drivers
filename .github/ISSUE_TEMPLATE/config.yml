@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: ERDI engineering Q&A forum
+    url: https://community.erditech.com/?utm_source=github&utm_medium=issue-template&utm_campaign=erdi-lrf-drivers
+    about: Wiring, protocol and selection questions answered by ERDI engineers
+  - name: Datasheets and quotes
+    url: https://erdilrf.com/contact/?utm_source=github&utm_medium=issue-template&utm_campaign=erdi-lrf-drivers
+    about: Private requests for samples, datasheets, drawings

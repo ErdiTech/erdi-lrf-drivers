@@ -1,0 +1,16 @@
+name: Evaluation or quote request
+description: Ask which module fits your project, or request a datasheet / quote
+labels: [evaluation]
+body:
+  - type: markdown
+    attributes:
+      value: "Public thread, so do not post company-confidential data. For private requests use https://erdilrf.com/contact/?utm_source=github&utm_medium=issue-template&utm_campaign=erdi-lrf-drivers"
+  - type: textarea
+    id: need
+    attributes:
+      label: Range, target, interface
+      description: "Target size and reflectance, indoor or outdoor, needed range, UART voltage, update rate."
+    validations: {required: true}
+  - type: input
+    id: qty
+    attributes: {label: "Prototype / first production quantity"}
