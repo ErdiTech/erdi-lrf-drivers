@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.1.9 - 2026-12-03
+- ESP32: new `ESP32_Serial2` Arduino example (UART2 on GPIO16/17, pins passed to `begin()`), and `BasicMeasure` / `ContinuousStream` now pass explicit RX/TX pins on ESP32 (the default `Serial1` pins can sit on the flash pins of classic ESP32 boards, so the old sketches could not be wired as written). CI now compiles all three sketches for `esp32:esp32:esp32` as well as the Uno.
+- Python: `python/examples/` with `read_distance.py`, `jetson_orin_nano.py` (40-pin header `/dev/ttyTHS1`, permission and port checks) and `raspberry_pi.py` (`/dev/serial0`), run against a fake serial port in `tests/test_examples.py` using the LRF100H manual frame `5C 02 11 EC` (43.54 m).
+
 ## 0.1.8 - 2026-11-18
 - Arduino: the model table now has `LRF10VB` (family B, 460800 baud, 4-byte `5C` frame, millimetres, out of range 65535, 0.05-9 m, start/stop only; `setBaudB()` is refused for it because its manual prints no baud frame). It had been missing since Python 0.1.3.
 - `SPD1200S2G` is now driven (Python and Arduino) from its factory-pack manual: 8-byte `55 AA` single (`0x88`), continuous (`0x89`), stop (`0x8E`), distance = reply x 10 metres, default 115200, and the baud request `55 AA 01 FF FF FF Type SUM` with the manual's own 8-entry Type table (05 = 56000, 07 = 128000). Not driven, because the manual itself says to confirm them first: the 12-byte angle / point-to-point packets. The lower-eight-bit checksum is assumed from the other family-A manuals (the S2G manual lists "checksum overflow convention" as unconfirmed), and the factory pack contains a second manual headed SPD1200ZG, so confirm the delivered part's designation.

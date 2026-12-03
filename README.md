@@ -17,7 +17,7 @@ and the matching [erdilrf.com model pages](https://erdilrf.com/models/?utm_sourc
 
 | Environment | Start here | Next check |
 |---|---|---|
-| Python / PC / Raspberry Pi | [Install](#install-in-one-command), then [Python](#python) | Select the exact model and serial port |
+| Python / PC / Raspberry Pi / Jetson | [Install](#install-in-one-command), then [Python](#python) and [`python/examples`](python/examples) | Select the exact model and serial port |
 | Arduino | [ErdiLRF examples](https://github.com/ErdiTech/ErdiLRF/tree/main/examples) | Confirm the board UART and module signal levels |
 | ROS 2 | [ROS 2](#ros-2) | Read the documented runtime validation limits |
 
@@ -47,8 +47,10 @@ and read [UART hardware notes](docs/uart-hardware-notes.md) first.
 | Platform | Example | Notes |
 |---|---|---|
 | Arduino Uno / Mega | [`BasicMeasure`](https://github.com/ErdiTech/ErdiLRF/tree/main/examples/BasicMeasure) | Hardware UART for family B (460800 baud) |
-| ESP32 | [`BasicMeasure`](https://github.com/ErdiTech/ErdiLRF/tree/main/examples/BasicMeasure) with `Serial1` / `Serial2` | Pass the RX/TX pins to `Serial1.begin()` |
-| Raspberry Pi / PC | `erdi-lrf --port /dev/ttyUSB0 --model LRF3000A1 measure` | [Python](#python) |
+| ESP32 (Arduino / PlatformIO) | [`ESP32_Serial2`](https://github.com/ErdiTech/ErdiLRF/tree/main/examples/ESP32_Serial2) | UART2 on GPIO16/17, pins passed explicitly; compiled for `esp32:esp32:esp32` in CI |
+| Jetson Orin Nano / Nano | [`python/examples/jetson_orin_nano.py`](python/examples/jetson_orin_nano.py) | 40-pin header UART `/dev/ttyTHS1` (pins 8/10) or a USB-TTL adapter; [guide](https://erdilrf.com/knowledge/jetson-laser-rangefinder-uart/?utm_source=github&utm_medium=readme&utm_campaign=erdi-lrf-drivers) |
+| Raspberry Pi | [`python/examples/raspberry_pi.py`](python/examples/raspberry_pi.py) | `/dev/serial0`, [guide](https://erdilrf.com/knowledge/raspberry-pi-laser-rangefinder-uart/?utm_source=github&utm_medium=readme&utm_campaign=erdi-lrf-drivers) |
+| PC (Windows / Linux / macOS) | `erdi-lrf --port /dev/ttyUSB0 --model LRF3000A1 measure` | [Python](#python) |
 | ROS 2 | `ros2 run erdi_lrf_driver range_node` | [ROS 2](#ros-2) |
 | Pixhawk / PX4 / ArduPilot | [Flight-controller integration](docs/flight-controller-integration.md) | No native driver is claimed; the recommended first path is a companion computer publishing MAVLink `DISTANCE_SENSOR` |
 
