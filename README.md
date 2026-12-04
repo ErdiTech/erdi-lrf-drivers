@@ -9,6 +9,8 @@ Two UART protocol families are covered (`55 AA` command/response at 115200 baud 
 `5C` free-running stream at 460800 baud); see the [model reference](docs/models.md)
 and the matching [erdilrf.com model pages](https://erdilrf.com/models/?utm_source=github&utm_medium=readme&utm_campaign=erdi-lrf-drivers).
 
+Maintained by ERDI TECH LTD (Chengdu). The official site, live prices and online ordering for these modules are at [erdilrf.com](https://erdilrf.com/?utm_source=github&utm_medium=readme&utm_campaign=erdi-lrf-drivers&utm_content=maintainer).
+
 [Quick start](#quick-start) · [Model reference](docs/models.md) · [Protocol A](docs/protocol-A-55AA.md) · [Protocol B](docs/protocol-B-5C.md) · [Known gaps](#known-gaps)
 
 ![Integration workflow: select the exact model, confirm the interface, choose a driver, validate the result.](docs/integration-flow.svg)
