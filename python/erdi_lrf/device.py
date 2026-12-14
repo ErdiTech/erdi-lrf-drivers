@@ -63,6 +63,26 @@ class ErdiLRF:
     explicitly is mandatory for that model.
     """
 
+
+    def _write(self, data):
+        """Write every byte, or raise.
+
+        2026-12-14: pyserial returns the number of bytes it accepted. A short
+        write is a real failure mode on USB-serial adapters under load, and the
+        previous code ignored the count, so a truncated command was followed by
+        a wait for a reply that could never arrive. Accepting fewer bytes than
+        asked also must not silently resend the rest: a partially written frame
+        plus a fresh copy would put two half-frames on the wire.
+        """
+        data = bytes(data)
+        accepted = self.ser.write(data)
+        if accepted is None:
+            return
+        if accepted != len(data):
+            raise OSError(
+                f"serial write accepted {accepted} of {len(data)} bytes; "
+                "the command was not sent and must not be retried blindly")
+
     def __init__(self, port: str, model: str, baud: Optional[int] = None,
                  timeout: float = 1.0, serial_factory=None) -> None:
         self.spec: ModelSpec = get_model(model)
@@ -172,7 +192,7 @@ class ErdiLRF:
         ``FrameError`` only if our own reply never arrives.
         """
         self.ser.reset_input_buffer()      # a late reply to an earlier command is not ours
-        self.ser.write(request)
+        self._write(request)
         buf = bytearray()
         shorter = None
         other = None                       # a well-formed reply to some other command
@@ -216,7 +236,7 @@ class ErdiLRF:
         """
         if self.spec.family == "A":
             self.ser.reset_input_buffer()
-            self.ser.write(pa.single_shot())
+            self._write(pa.single_shot())
             frame = self._read_frame_a(
                 pa.FN_SINGLE, deadline=time.monotonic() + max(self.timeout, 0.2)
             )
@@ -227,7 +247,7 @@ class ErdiLRF:
         # family B
         started = False
         if self.spec.supports(CAP_START_STOP) and not self._streaming:
-            self.ser.write(pb.start_ranging())
+            self._write(pb.start_ranging())
             started = True
         try:
             return pb.parse_data_frame(
@@ -236,7 +256,7 @@ class ErdiLRF:
             )
         finally:
             if started:
-                self.ser.write(pb.stop_ranging())
+                self._write(pb.stop_ranging())
 
     def stream(self, acknowledge_protocol_hold: bool = False) -> Iterator:
         """Yield measurements continuously until the generator is closed."""
@@ -250,7 +270,7 @@ class ErdiLRF:
                     "with ERDI first (https://erdilrf.com/contact/)."
                 )
             self.ser.reset_input_buffer()
-            self.ser.write(pa.continuous())
+            self._write(pa.continuous())
             self._streaming = True
             try:
                 while True:
@@ -262,7 +282,7 @@ class ErdiLRF:
                 self.stop()
         else:
             if self.spec.supports(CAP_START_STOP):
-                self.ser.write(pb.start_ranging())
+                self._write(pb.start_ranging())
             self._streaming = True
             try:
                 while True:
@@ -274,9 +294,9 @@ class ErdiLRF:
         """Stop continuous ranging, where the model documents a stop command."""
         try:
             if self.spec.family == "A":
-                self.ser.write(pa.stop())
+                self._write(pa.stop())
             elif self.spec.supports(CAP_START_STOP):
-                self.ser.write(pb.stop_ranging())
+                self._write(pb.stop_ranging())
         finally:
             self._streaming = False
 
@@ -284,7 +304,7 @@ class ErdiLRF:
         """Angle measurement (family A ``0x8A``), for units with an angle sensor."""
         self._require(CAP_ANGLE, "angle measurement")
         self.ser.reset_input_buffer()
-        self.ser.write(pa.angle())
+        self._write(pa.angle())
         frame = self._read_frame_a(
             pa.FN_ANGLE, deadline=time.monotonic() + max(self.timeout, 0.2)
         )
@@ -310,7 +330,7 @@ class ErdiLRF:
             frame = (pa.set_baud_spd1200d03(codes[0])
                      if self.spec.model in ("SPD1200D03", "SPD1200S2G")
                      else pa.set_baud(codes[0]))
-            self.ser.write(frame)
+            self._write(frame)
             return
         self._command_b(pb.set_baud(bps), pb.CMD_SET_BAUD)
 
@@ -392,7 +412,7 @@ class ErdiLRF:
     def set_ld_always_on(self, enable: bool) -> None:
         """Family A ``0x86``.  Manual caution: do not leave this on for long."""
         self._require(CAP_LD_ALWAYS_ON, "LD constant-ON mode")
-        self.ser.write(pa.ld_always_on(enable))
+        self._write(pa.ld_always_on(enable))
 
     def set_external_circuit(self, enable: bool) -> None:
         """Family A ``0x70`` / ``0x71`` (LRF1200A1, LRF3000A1).
@@ -400,4 +420,4 @@ class ErdiLRF:
         Disabling puts the module into the manual's secondary low-power mode.
         """
         self._require(CAP_EXTERNAL_CIRCUIT, "external-circuit enable/disable")
-        self.ser.write(pa.external_circuit(enable))
+        self._write(pa.external_circuit(enable))

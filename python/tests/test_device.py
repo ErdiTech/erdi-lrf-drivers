@@ -294,3 +294,35 @@ def test_close_stops_a_running_stream():
     next(it)
     lrf.close()
     assert f.fake.closed
+
+
+class ShortWriteSerial(FakeSerial):
+    """A port that accepts only part of each write, like a loaded USB adapter."""
+
+    def __init__(self, accept):
+        super().__init__()
+        self.accept = accept
+
+    def write(self, data):
+        self.written += data[:self.accept]
+        return self.accept
+
+
+def test_short_write_raises_instead_of_waiting_for_a_reply():
+    """A partially accepted command must raise, not block for a reply that cannot come."""
+    serial = ShortWriteSerial(accept=2)
+    dev = ErdiLRF("/dev/fake", model="LRF3000A1", serial_factory=lambda *a, **k: serial)
+    try:
+        with pytest.raises(OSError):
+            dev.measure()
+    finally:
+        dev.close()
+
+
+def test_full_write_does_not_raise():
+    serial = FakeSerial(responses={bytes(pa.single_shot()): b"\x55\xaa"})
+    dev = ErdiLRF("/dev/fake", model="LRF3000A1", serial_factory=lambda *a, **k: serial)
+    try:
+        dev._write(b"\x55\xaa")          # exactly the requested length
+    finally:
+        dev.close()
