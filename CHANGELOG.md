@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+## 0.1.10 - 2026-12-15
+- Python: every serial write now goes through one helper that checks how many bytes the port accepted. pyserial returns that count and the code ignored it, so a short write on a loaded USB-serial adapter left a truncated command on the wire and then waited for a reply that could never arrive. A partial write raises `OSError` and is **not** resent (a half frame plus a fresh copy would put two half-frames on the wire). Two regression tests.
+
 ## 0.1.9 - 2026-12-03
 - ESP32: new `ESP32_Serial2` Arduino example (UART2 on GPIO16/17, pins passed to `begin()`), and `BasicMeasure` / `ContinuousStream` now pass explicit RX/TX pins on ESP32 (the default `Serial1` pins can sit on the flash pins of classic ESP32 boards, so the old sketches could not be wired as written). CI now compiles all three sketches for `esp32:esp32:esp32` as well as the Uno.
 - Python: `python/examples/` with `read_distance.py`, `jetson_orin_nano.py` (40-pin header `/dev/ttyTHS1`, permission and port checks) and `raspberry_pi.py` (`/dev/serial0`), run against a fake serial port in `tests/test_examples.py` using the LRF100H manual frame `5C 02 11 EC` (43.54 m).
