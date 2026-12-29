@@ -9,7 +9,7 @@ Two UART protocol families are covered (`55 AA` command/response at 115200 baud 
 `5C` free-running stream at 460800 baud); see the [model reference](docs/models.md)
 and the matching [erdilrf.com model pages](https://erdilrf.com/models/?utm_source=github&utm_medium=readme&utm_campaign=erdi-lrf-drivers).
 
-Maintained by ERDI TECH LTD (Chengdu). The official site, live prices and online ordering for these modules are at [erdilrf.com](https://erdilrf.com/?utm_source=github&utm_medium=readme&utm_campaign=erdi-lrf-drivers&utm_content=maintainer).
+Maintained by ERDI TECH LTD (铒迪科技（成都）有限公司, Chengdu). The official site, live prices and online ordering for these modules are at [erdilrf.com](https://erdilrf.com/?utm_source=github&utm_medium=readme&utm_campaign=erdi-lrf-drivers&utm_content=maintainer).
 
 [Quick start](#quick-start) · [Model reference](docs/models.md) · [Protocol A](docs/protocol-A-55AA.md) · [Protocol B](docs/protocol-B-5C.md) · [Known gaps](#known-gaps)
 
@@ -63,6 +63,7 @@ Engineering notes for choosing, wiring and validating a module:
 - [Evaluation checklist](docs/evaluation-checklist.md) - what to test before design freeze
 - [905 nm vs 1535 nm](docs/905nm-vs-1535nm.md) - wavelength trade-off and safety scope
 - [Flight-controller integration](docs/flight-controller-integration.md) - PX4 / ArduPilot / ROS 2 patterns
+- [Mature product hardware integration FAQ (16 topics, T1/T2/T3/U provenance)](docs/hardware-integration-faq.md) - model-by-model UART voltage levels, SW-SHOT polarity, inrush decoupling, I2C retention & Y16 radiometry ([web handbook](https://erditech.com/engineering-faq/))
 - [UART hardware notes](docs/uart-hardware-notes.md) - levels, grounds, cable, power
 - [Field troubleshooting](docs/field-troubleshooting.md) - symptom to cause table
 - [ArduPilot test kit](docs/ardupilot-test-kit/README.md) - test firmware, wiring and what log to send back
