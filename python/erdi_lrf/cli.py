@@ -135,6 +135,35 @@ def cmd_set_baud(args) -> int:
     return 0
 
 
+def cmd_match(args) -> int:
+    from .mcp_server import match_catalog
+    print(json.dumps(match_catalog(args.query, args.qty, args.wavelength, offline=args.offline), indent=2))
+    return 0
+
+
+def cmd_link_budget(args) -> int:
+    from .mcp_server import simulate_link_budget
+    print(json.dumps(simulate_link_budget(args.range_m, args.wavelength, args.visibility_km, args.albedo, args.target_size_m), indent=2))
+    return 0
+
+
+def cmd_urdf(args) -> int:
+    from .mcp_server import generate_urdf_xacro
+    print(generate_urdf_xacro(args.model), end="")
+    return 0
+
+
+def cmd_kicad(args) -> int:
+    from .mcp_server import generate_kicad_symbol
+    print(generate_kicad_symbol(args.model), end="")
+    return 0
+
+
+def cmd_mcp(args) -> int:
+    from .mcp_server import main as mcp_main
+    return mcp_main()
+
+
 def _add_connection_args(parser: argparse.ArgumentParser, subcommand: bool) -> None:
     """Connection options, accepted both before and after the subcommand.
 
@@ -189,13 +218,37 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("bps", type=int)
     sp.set_defaults(func=cmd_set_baud)
 
+    sp = sub.add_parser("match", help="match competitor/OEM specs against live ERDI tier pricing")
+    sp.add_argument("query", nargs="?", default="", help="competitor SKU or keyword (e.g. SF30, DLEM, TF03)")
+    sp.add_argument("--qty", type=int, default=1)
+    sp.add_argument("--wavelength", type=int, default=0)
+    sp.add_argument("--offline", action="store_true")
+    sp.set_defaults(func=cmd_match)
+
+    sp = sub.add_parser("link-budget", help="simulate Beer-Lambert atmospheric & 10%%-albedo field range")
+    sp.add_argument("--range-m", type=float, default=800.0)
+    sp.add_argument("--wavelength", type=int, default=0)
+    sp.add_argument("--visibility-km", type=float, default=10.0)
+    sp.add_argument("--albedo", type=float, default=0.10)
+    sp.add_argument("--target-size-m", type=float, default=0.35)
+    sp.set_defaults(func=cmd_link_budget)
+
+    sp = sub.add_parser("urdf", parents=[conn], help="generate ROS 2 + Gazebo Harmonic gpu_lidar URDF/Xacro")
+    sp.set_defaults(func=cmd_urdf)
+
+    sp = sub.add_parser("kicad", parents=[conn], help="generate KiCad v8 schematic symbol (.kicad_sym)")
+    sp.set_defaults(func=cmd_kicad)
+
+    sp = sub.add_parser("mcp", help="start stdio Model Context Protocol (MCP) JSON-RPC 2.0 server")
+    sp.set_defaults(func=cmd_mcp)
+
     return p
 
 
 def main(argv: Optional[list] = None) -> int:
     args = build_parser().parse_args(argv)
-    if args.command in ("info", "measure", "stream", "info-device", "set-baud") \
-            and not args.model:
+    if args.command in ("info", "measure", "stream", "info-device", "set-baud", "urdf", "kicad") \
+            and not getattr(args, "model", None):
         print("--model is required for this command", file=sys.stderr)
         return 2
     try:

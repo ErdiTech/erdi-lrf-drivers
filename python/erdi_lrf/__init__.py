@@ -27,7 +27,7 @@ from .errors import (
 )
 from .models import MODELS, UNPUBLISHED_PROTOCOL, ModelSpec, get_model
 
-__version__ = "0.1.8"
+__version__ = "0.3.0"
 
 __all__ = [
     "ErdiLRF",

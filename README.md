@@ -70,13 +70,25 @@ Engineering notes for choosing, wiring and validating a module:
 
 ## Install in one command
 
-```bash
-# from the v0.1.0 release (pinned; no git needed at install time)
-pip install erdi-lrf                # from PyPI
+<!-- mcp-name: io.github.ErdiTech/laser-rangefinder-mcp -->
 
-# or track main directly
+```bash
+# Python UART driver + ROS 2/Gazebo URDF & KiCad v8 CLI + MCP server (v0.3.0 on PyPI)
+pip install -U erdi-lrf
+
+# Generate ROS 2 / Gazebo Harmonic URDF, KiCad v8 symbol, or run Beer-Lambert range solver
+erdi-lrf urdf --model LRF200H > erdi_lrf200h.urdf.xacro
+erdi-lrf kicad --model LRF200H > ERDI_LRF200H.kicad_sym
+erdi-lrf link-budget --range-m 800 --visibility-km 5 --albedo 0.10
+
+# Or track main directly
 pip install "git+https://github.com/ErdiTech/erdi-lrf-drivers#subdirectory=python"
 ```
+
+Interactive web workbench & Zero-Install Remote MCP:
+- **ROS 2, Gazebo Harmonic URDF, ArduPilot & KiCad v8 Integration Studio (59 SKUs):** <https://www.erdilrf.com/tools/integration-studio/>
+- **Zero-Install Streamable-HTTP MCP Server (Claude Code / Cursor):** `https://www.erdilrf.com/mcp`
+- **180+ Competitor Part-Number Cross-Reference Hub:** <https://www.erdilrf.com/cross-reference/>
 
 Arduino: the library now lives in its own repository,
 **[ErdiTech/ErdiLRF](https://github.com/ErdiTech/ErdiLRF)**

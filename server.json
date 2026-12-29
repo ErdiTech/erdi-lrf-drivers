@@ -1,0 +1,29 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+  "name": "io.github.ErdiTech/laser-rangefinder-mcp",
+  "title": "ERDI Laser Rangefinder, LiDAR Cross-Reference & ROS 2 Digital-Twin MCP",
+  "description": "Search 59+ OEM 905nm/1535nm laser rangefinders, simulate Beer-Lambert atmospheric range, and generate ROS 2/Gazebo URDF & KiCad v8 symbols.",
+  "version": "0.3.0",
+  "websiteUrl": "https://www.erdilrf.com/tools/integration-studio/",
+  "repository": {
+    "url": "https://github.com/ErdiTech/erdi-lrf-drivers",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "erdi-lrf",
+      "version": "0.3.0",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://www.erdilrf.com/mcp"
+    }
+  ]
+}
